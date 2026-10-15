@@ -179,7 +179,7 @@ TYPE (StrDim),      INTENT(IN)    :: dimen
 TYPE (StrSpecData), INTENT(IN)    :: sp
 
 IF (.NOT. ALLOCATED(radout%flux_direct)) THEN
-  !$omp target enter data map(radout)
+  !$omp target enter data map(to: radout)
   ALLOCATE(radout%flux_direct                  ( dimen%nd_flux_profile,        &
                                                  0: dimen%nd_layer,            &
                                                  dimen%nd_channel            ))
